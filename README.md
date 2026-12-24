@@ -6,27 +6,24 @@ Scan your own network and see the oprn ports.
 
 # Description
 
-Its a tool use for scan network and check your own network and its like nmap but my owen work and 
-if you have a port that closed by itself it will show up and you can make a comper use the previous scan and make a new one to see the defrent
-It is mean for machines and networks you own or manage: your laptop, your home lab, a Raspberry Pi, a small office. By default it refuses to scan anything outside private address ranges.
+A tool you can scan the network and see the open ports you can use it in your network or a homelab.
 
-## What you need
+## Usage
 
-- Python 3.9 or new (Windows, Linux, macOS)
-- Nothing to install, only the standard library is used
+- Python 3.9
+
+If you dont to use a terminal you can gor for the Releases page and download the `portwatch.exe` for windows this.
+if you in linux you can download the linux bulid and run it.
 
 You can download the `portwatch.exe` for windows or use the Linux bulid download both from the Releases page.
-
-## How To Run Use The Terminal:
 
 ```
 git clone https://github.com/Glitch953/Portwatch.git
 cd Portwatch
 python main.py scan
 ```
-Run `scan` here the tool will gave you the addresses of your machine and your
-network, and you can pick a number and start
-like that:
+
+choose number to start:
 
 ```
 Which address do you want to scan?
@@ -39,46 +36,18 @@ Pick a number, or type any IP, range or network.
 >
 ```
 
-You can gave the target ip:
+You can put the ip and run it:
 
 ```
 python main.py scan 192.168.1.10
-python main.py scan 192.168.1.0/24 -p 22,80,443
-python main.py scan 192.168.1.10-50 -p 1-1024
-python main.py scan raspberrypi.local
 ```
 
-# How TO Run it in kali from the Releases page:
+# Kali linux bulid from the Releases page:
 
 ```
 chmod +x portwatch-linux
 ./portwatch-linux scan
 ```
-
-## Commands
-
-| Command | What it does |
-| --- | --- |
-| `scan [target]` | scan and save the result and you can compare it with the previous scan |
-| `diff [target]` | it will compare the last two save scans of a target |
-| `history` | list save scans |
-
-## Options
-
-| Option | What it does |
-| --- | --- |
-| `-p`, `--ports` | `22,80`, `1-1024`, `top100` or `all` (default: `top100`) |
-| `-t`, `--timeout SEC` | it will gave you how long to wait for each port (default: 1) |
-| `-c`, `--concurrency N` | connections at the same time (default: 300) |
-| `--allow-public` | it will allow the addresses outside the private range |
-| `--no-save` | don't save this scan |
-| `--fail-on-change` | `scan` exits with 1 if something changed |
-| `--json` | machine readable output (`scan`, `diff`) |
-| `--db FILE` | where scan are saved | 
-
-## Please
-
-Only scan networks you own or have permission to test. Scanning other people's systems can be illegal.
 
 ## License
 
